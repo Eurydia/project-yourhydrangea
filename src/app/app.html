@@ -1,0 +1,75 @@
+<main class="scene">
+  <span class="academy-corner corner-tl" aria-hidden="true"></span><span class="academy-corner corner-tr" aria-hidden="true"></span><span class="academy-corner corner-bl" aria-hidden="true"></span><span class="academy-corner corner-br" aria-hidden="true"></span>
+  <span class="wax-mark" aria-hidden="true"></span><span class="brass-pin pin-one" aria-hidden="true"></span><span class="brass-pin pin-two" aria-hidden="true"></span>
+  <span class="purple-drop drop-one" aria-hidden="true"></span><span class="purple-drop drop-two" aria-hidden="true"></span><span class="purple-drop drop-three" aria-hidden="true"></span>
+  <span class="margin-rule margin-rule-left" aria-hidden="true"></span><span class="margin-rule margin-rule-right" aria-hidden="true"></span>
+  <span class="pressed-petal petal-mark-left" aria-hidden="true"></span><span class="pressed-petal petal-mark-right" aria-hidden="true"></span>
+  <span class="fleuron fleuron-top" aria-hidden="true"></span><span class="fleuron fleuron-bottom" aria-hidden="true"></span>
+  <span class="registration-mark registration-left" aria-hidden="true"></span><span class="registration-mark registration-right" aria-hidden="true"></span>
+  <p class="encouragement" [class.is-visible]="encouragement().english" aria-live="polite">
+    <span class="encouragement-primary">{{ encouragement().english }}</span>
+    <span class="encouragement-translation" lang="th">{{ encouragement().thai }}</span>
+  </p>
+  <div class="botanical-print print-left" aria-hidden="true">
+    <span class="print-stem"></span><span class="print-leaf print-leaf-one"></span><span class="print-leaf print-leaf-two"></span><span class="print-flower"></span>
+  </div>
+  <div class="botanical-print print-right" aria-hidden="true">
+    <span class="print-stem"></span><span class="print-leaf print-leaf-one"></span><span class="print-leaf print-leaf-two"></span><span class="print-flower"></span>
+  </div>
+  <div class="hydrangea-button">
+    <button class="flower-hit" [class.is-pressed]="isPressed()" type="button" aria-label="Open the hydrangea" (click)="celebrate()" (pointerdown)="pressStart($event)" (pointerup)="pressEnd($event)" (pointercancel)="pressEnd($event)" (lostpointercapture)="pressEnd($event)" (pointermove)="releaseIfIdle($event)" (pointerleave)="releaseIfIdle($event)"></button>
+    <svg class="hydrangea" [class.is-open]="bloomOpen()" viewBox="0 0 500 700" role="img" aria-label="Lavender-blue hydrangea in bloom">
+      <defs>
+        <linearGradient id="stem" x1="0" x2="1"><stop stop-color="#275746"/><stop offset="1" stop-color="#6a9c72"/></linearGradient>
+        <linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9dafa"/><stop offset=".48" stop-color="#9ca7e5"/><stop offset="1" stop-color="#6d70b6"/></linearGradient>
+        <linearGradient id="pb" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#c2b8ea"/><stop offset=".52" stop-color="#8586cc"/><stop offset="1" stop-color="#5b579f"/></linearGradient>
+        <linearGradient id="pc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee9ff"/><stop offset=".5" stop-color="#afb9ea"/><stop offset="1" stop-color="#777cc2"/></linearGradient>
+        <radialGradient id="head-wash" cx="48%" cy="42%" r="64%"><stop stop-color="#c5c7f1" stop-opacity=".72"/><stop offset=".6" stop-color="#9b9dd9" stop-opacity=".4"/><stop offset="1" stop-color="#716fae" stop-opacity=".12"/></radialGradient>
+        <linearGradient id="leaf-left" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#769b7c"/><stop offset=".55" stop-color="#527b61"/><stop offset="1" stop-color="#345c4c"/></linearGradient>
+        <linearGradient id="leaf-right" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#6e956f"/><stop offset=".55" stop-color="#4b7359"/><stop offset="1" stop-color="#2e5546"/></linearGradient>
+        <g id="floret-a">
+          <path style="fill:url(#pa);stroke:#555c9b;stroke-width:1.1" d="M0 1C-17-13-25-35-8-43C11-51 23-28 10-5Z"/><path style="fill:url(#pb);stroke:#555c9b;stroke-width:1.1" d="M1 0C15-18 38-24 45-6C51 12 28 23 5 10Z"/><path style="fill:url(#pc);stroke:#555c9b;stroke-width:1.1" d="M0-1C18 13 25 35 8 43C-11 51-23 28-10 5Z"/><path style="fill:url(#pa);stroke:#555c9b;stroke-width:1.1" d="M-1 0C-15 18-38 24-45 6C-51-12-28-23-5-10Z"/>
+          <path d="M0-2L-5-29M2 0L31-5M0 2L5 29M-2 0L-31 5" fill="none" stroke="#6b5d9f" stroke-width="1" opacity=".55"/><circle r="4" fill="#f2d574" stroke="#756c66" stroke-width=".8"/>
+        </g>
+        <g id="floret-b">
+          <path style="fill:url(#pb);stroke:#56588f;stroke-width:1.1" d="M0 1C-21-9-31-28-17-41C-2-54 20-35 11-7Z"/><path style="fill:url(#pc);stroke:#56588f;stroke-width:1.1" d="M1 0C10-20 30-31 42-16C54-1 35 20 7 11Z"/><path style="fill:url(#pa);stroke:#56588f;stroke-width:1.1" d="M0-1C21 9 31 28 17 41C2 54-20 35-11 7Z"/><path style="fill:url(#pb);stroke:#56588f;stroke-width:1.1" d="M-1 0C-10 20-30 31-42 16C-54 1-35-20-7-11Z"/>
+          <path d="M0-2L-9-28M2 0L29-9M0 2L9 28M-2 0L-29 9" fill="none" stroke="#62528f" stroke-width="1" opacity=".55"/><circle r="4" fill="#e9ce68" stroke="#756c66" stroke-width=".8"/>
+        </g>
+        <g id="floret-c">
+          <path style="fill:url(#pc);stroke:#6069a8;stroke-width:1.1" d="M0 1C-13-18-14-39 4-44C23-49 29-23 9-4Z"/><path style="fill:url(#pa);stroke:#6069a8;stroke-width:1.1" d="M1 0C19-13 40-14 45 4C49 23 23 29 4 9Z"/><path style="fill:url(#pb);stroke:#6069a8;stroke-width:1.1" d="M0-1C13 18 14 39-4 44C-23 49-29 23-9 4Z"/><path style="fill:url(#pc);stroke:#6069a8;stroke-width:1.1" d="M-1 0C-19 13-40 14-45-4C-49-23-23-29-4-9Z"/>
+          <path d="M0-2L4-30M2 0L30 4M0 2L-4 30M-2 0L-30-4" fill="none" stroke="#6762a4" stroke-width="1" opacity=".5"/><circle r="4" fill="#f1d979" stroke="#756c66" stroke-width=".8"/>
+        </g>
+      </defs>
+
+      <path class="head-wash" d="M101 338C89 286 110 228 150 197C158 146 205 112 253 122C305 111 351 143 363 194C407 218 429 270 412 320C430 371 404 425 365 448C342 489 290 508 248 497C201 509 149 480 128 441C95 419 80 375 101 338Z"/>
+      <g class="plant-structure">
+        <path class="branch main-branch" d="M249 668C246 573 253 465 246 350"/>
+        <path class="branch leaf-branch" d="M249 548C245 556 241 562 239 565M251 556C255 564 259 570 261 574"/>
+        <path class="leaf leaf-left" d="M239 565C208 560 183 547 159 531C132 512 102 486 70 463C96 456 124 458 150 468C192 484 223 522 239 565Z"/>
+        <path class="leaf leaf-right" d="M261 574C292 570 318 558 342 542C370 522 399 496 433 478C407 471 379 473 353 483C310 499 277 534 261 574Z"/>
+        <path class="leaf-veins" d="M239 565C188 532 130 488 76 463M186 529L157 480M156 508L127 469M205 542L194 489M261 574C315 538 373 499 426 478M316 535L344 486M347 512L378 478M296 551L308 499"/>
+        <path class="calyx" d="M213 438C226 447 239 453 250 454C261 453 274 447 287 438C283 463 269 481 250 493C231 481 217 463 213 438Z"/>
+      </g>
+
+      <g class="cluster cluster-back" opacity=".92">
+        <use href="#floret-c" transform="translate(171 143) scale(.5) rotate(-16)"/><use href="#floret-a" transform="translate(326 145) scale(.5) rotate(14)"/>
+        <use href="#floret-b" transform="translate(129 229) scale(.62) rotate(17)"/><use href="#floret-c" transform="translate(355 247) scale(.6) rotate(-13)"/>
+        <use href="#floret-c" transform="translate(212 172) scale(.82) rotate(-10)"/><use href="#floret-a" transform="translate(273 168) scale(.8) rotate(13)"/>
+        <use href="#floret-b" transform="translate(160 211) scale(.82) rotate(-18)"/><use href="#floret-c" transform="translate(220 218) scale(.9) rotate(9)"/><use href="#floret-b" transform="translate(286 211) scale(.88) rotate(-7)"/><use href="#floret-a" transform="translate(340 225) scale(.78) rotate(19)"/>
+        <use href="#floret-a" transform="translate(103 283) scale(.63) rotate(12)"/><use href="#floret-a" transform="translate(120 265) scale(.75) rotate(12)"/><use href="#floret-b" transform="translate(180 267) scale(.9) rotate(-12)"/><use href="#floret-c" transform="translate(246 260) scale(.94) rotate(8)"/><use href="#floret-a" transform="translate(315 271) scale(.88) rotate(-16)"/><use href="#floret-c" transform="translate(374 280) scale(.76) rotate(10)"/><use href="#floret-b" transform="translate(394 310) scale(.56) rotate(-9)"/>
+        <use href="#floret-a" transform="translate(83 327) scale(.5) rotate(-13)"/><use href="#floret-c" transform="translate(417 341) scale(.5) rotate(16)"/>
+      </g>
+      <g class="cluster">
+        <use href="#floret-b" transform="translate(112 323) scale(.78) rotate(-9)"/><use href="#floret-c" transform="translate(166 322) scale(.94) rotate(14)"/><use href="#floret-a" transform="translate(229 317) scale(1.02) rotate(-8)"/><use href="#floret-b" transform="translate(298 320) scale(.96) rotate(11)"/><use href="#floret-c" transform="translate(363 329) scale(.82) rotate(-15)"/>
+        <use href="#floret-a" transform="translate(137 378) scale(.83) rotate(15)"/><use href="#floret-b" transform="translate(198 379) scale(1.02) rotate(-11)"/><use href="#floret-c" transform="translate(267 380) scale(1.05) rotate(7)"/><use href="#floret-a" transform="translate(337 383) scale(.91) rotate(-12)"/>
+        <use href="#floret-c" transform="translate(165 432) scale(.78) rotate(-8)"/><use href="#floret-a" transform="translate(226 438) scale(.92) rotate(13)"/><use href="#floret-b" transform="translate(292 432) scale(.9) rotate(-15)"/>
+      </g>
+      <g class="cluster-mid" opacity=".93">
+        <use href="#floret-a" transform="translate(145 302) scale(.61) rotate(8)"/><use href="#floret-c" transform="translate(181 298) scale(.64) rotate(-14)"/><use href="#floret-b" transform="translate(217 290) scale(.6) rotate(6)"/><use href="#floret-a" transform="translate(257 292) scale(.66) rotate(-11)"/><use href="#floret-c" transform="translate(294 297) scale(.6) rotate(14)"/><use href="#floret-b" transform="translate(333 303) scale(.63) rotate(-7)"/>
+        <use href="#floret-b" transform="translate(129 345) scale(.63) rotate(-12)"/><use href="#floret-a" transform="translate(174 345) scale(.59) rotate(17)"/><use href="#floret-c" transform="translate(214 338) scale(.64) rotate(-8)"/><use href="#floret-b" transform="translate(258 343) scale(.61) rotate(10)"/><use href="#floret-a" transform="translate(301 344) scale(.65) rotate(-16)"/><use href="#floret-c" transform="translate(347 347) scale(.6) rotate(5)"/>
+        <use href="#floret-c" transform="translate(153 389) scale(.62) rotate(13)"/><use href="#floret-b" transform="translate(184 398) scale(.58) rotate(-10)"/><use href="#floret-a" transform="translate(221 395) scale(.61) rotate(8)"/><use href="#floret-c" transform="translate(263 398) scale(.64) rotate(-14)"/><use href="#floret-b" transform="translate(306 393) scale(.6) rotate(12)"/><use href="#floret-a" transform="translate(347 391) scale(.57) rotate(-6)"/>
+        <use href="#floret-a" transform="translate(187 455) scale(.57) rotate(-15)"/><use href="#floret-c" transform="translate(222 467) scale(.6) rotate(9)"/><use href="#floret-b" transform="translate(262 460) scale(.59) rotate(-8)"/><use href="#floret-a" transform="translate(302 454) scale(.56) rotate(14)"/>
+      </g>
+    </svg>
+  </div>
+</main>
