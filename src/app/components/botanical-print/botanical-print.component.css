@@ -1,0 +1,59 @@
+:host { display: contents; }
+
+.botanical-print {
+  position: absolute;
+  z-index: 2;
+  width: 118px;
+  height: 150px;
+  border: 1px solid rgb(91 101 82 / 0.48);
+  background: rgb(248 243 232 / 0.34);
+  box-shadow: 5px 7px 0 rgb(63 71 63 / 0.08);
+  opacity: 0.82;
+  pointer-events: none;
+}
+.botanical-print::before {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgb(91 101 82 / 0.28);
+  content: "";
+}
+.botanical-print::after {
+  position: absolute;
+  right: 15px;
+  bottom: 14px;
+  width: 26px;
+  height: 1px;
+  background: rgb(91 101 82 / 0.36);
+  box-shadow: -8px 5px 0 rgb(91 101 82 / 0.22), 4px 5px 0 rgb(91 101 82 / 0.22);
+  content: "";
+}
+.print-left { top: 35%; left: 6%; transform: rotate(-7deg); }
+.print-right { top: 42%; right: 6%; width: 96px; height: 128px; transform: rotate(7deg); }
+.print-stem {
+  position: absolute;
+  bottom: 21px;
+  left: 50%;
+  width: 1px;
+  height: 89px;
+  background: rgb(91 101 82 / 0.62);
+  transform: rotate(10deg);
+}
+.print-leaf {
+  position: absolute;
+  width: 24px;
+  height: 45px;
+  border: 1px solid rgb(91 101 82 / 0.55);
+  border-radius: 100% 0 100% 0;
+}
+.print-leaf-one { top: 55px; left: 27px; rotate: -38deg; }
+.print-leaf-two { top: 78px; right: 25px; rotate: 33deg; }
+.print-flower {
+  position: absolute;
+  top: 27px;
+  left: calc(50% - 16px);
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(91 101 82 / 0.58);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(151 127 150 / 0.22) 0 3px, transparent 4px), conic-gradient(from 18deg, transparent 0 12%, rgb(151 127 150 / 0.2) 13% 25%, transparent 26% 37%, rgb(151 127 150 / 0.2) 38% 50%, transparent 51% 62%, rgb(151 127 150 / 0.2) 63% 75%, transparent 76% 87%, rgb(151 127 150 / 0.2) 88% 100%);
+}

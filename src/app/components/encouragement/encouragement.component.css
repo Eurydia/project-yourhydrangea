@@ -1,0 +1,72 @@
+:host {
+  display: contents;
+}
+
+.encouragement {
+  position: absolute;
+  z-index: 4;
+  top: clamp(84px, 11vh, 108px);
+  left: 50%;
+  width: min(82vw, 400px);
+  margin: 0;
+  padding: 8px 18px 9px;
+  border-top: 1px solid rgb(92 75 63 / 0.3);
+  border-bottom: 1px solid rgb(92 75 63 / 0.3);
+  background: rgb(248 243 232 / 0.42);
+  color: var(--walnut);
+  font-family: Georgia, serif;
+  font-size: clamp(0.78rem, 1.5vw, 0.94rem);
+  font-style: italic;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -5px);
+  transition: opacity 260ms ease, transform 260ms ease, visibility 260ms ease;
+  visibility: hidden;
+}
+
+.encouragement::before,
+.encouragement::after {
+  position: absolute;
+  top: calc(50% - 3px);
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgb(174 140 95 / 0.58);
+  background: var(--paper);
+  content: "";
+  rotate: 45deg;
+}
+
+.encouragement::before { left: -3px; }
+.encouragement::after { right: -3px; }
+
+.encouragement.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  visibility: visible;
+}
+
+.encouragement-primary,
+.encouragement-translation {
+  display: block;
+}
+
+.encouragement-translation {
+  margin-top: 3px;
+  color: var(--sage);
+  font-family: "Noto Serif Thai", "Leelawadee UI";
+  font-size: 0.78em;
+  font-style: normal;
+  letter-spacing: 0.015em;
+}
+
+@media (max-width: 620px) {
+  .encouragement {
+    top: clamp(72px, 10vh, 96px);
+    width: min(86vw, 360px);
+    padding-inline: 13px;
+    font-size: 0.78rem;
+  }
+}

@@ -1,0 +1,6 @@
+@if (message(); as current) {
+  <p class="encouragement is-visible" aria-live="polite">
+    <span class="encouragement-primary">{{ current.english }}</span>
+    <span class="encouragement-translation" lang="th">{{ current.thai }}</span>
+  </p>
+}

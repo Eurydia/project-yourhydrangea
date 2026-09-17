@@ -1,0 +1,133 @@
+:host {
+  display: contents;
+}
+
+.hydrangea-button {
+  position: relative;
+  z-index: 3;
+  width: min(70vw, 480px);
+  height: min(81vh, 710px);
+  margin-top: 7vh;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.flower-hit {
+  position: absolute;
+  z-index: 2;
+  top: 18%;
+  left: 15%;
+  width: 70%;
+  height: 48%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.flower-hit:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 12px;
+}
+
+.flower-hit:hover + .hydrangea {
+  filter: drop-shadow(9px 22px 17px rgb(63 71 63 / 0.21));
+  transform: translateY(-5px) rotate(-0.7deg);
+}
+
+.flower-hit.is-pressed + .hydrangea {
+  filter: drop-shadow(0 7px 8px rgb(34 37 29 / 0.2));
+  transform: translateY(5px) scale(0.88);
+}
+
+.hydrangea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(7px 16px 13px rgb(63 71 63 / 0.16));
+  pointer-events: none;
+  transition: filter 100ms ease-out, transform 100ms ease-out;
+  transform-origin: center;
+}
+
+.head-wash {
+  fill: url(#head-wash);
+  stroke: #7474b2;
+  stroke-width: 2;
+  opacity: 0.42;
+}
+
+.plant-structure {
+  filter: saturate(0.94);
+}
+
+.branch {
+  fill: none;
+  stroke: url(#stem);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 17;
+}
+
+.main-branch { stroke-width: 18; }
+.leaf-branch { stroke-width: 8; }
+.leaf { stroke: #2f5140; stroke-linejoin: round; stroke-width: 3.5; }
+.leaf-left { fill: url(#leaf-left); }
+.leaf-right { fill: url(#leaf-right); }
+.leaf-veins {
+  fill: none;
+  stroke: #294f42;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  opacity: 0.78;
+}
+.calyx {
+  fill: #527b61;
+  stroke: #2f5140;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.cluster {
+  transform-origin: 250px 315px;
+  animation: gentle-sway 6.5s ease-in-out infinite alternate;
+}
+.cluster-back { opacity: 0.86; }
+.front-florets { transform-origin: 250px 355px; }
+.petal { stroke-linejoin: round; }
+.is-open .cluster {
+  animation: bloom-in 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both, gentle-sway 6.5s 720ms ease-in-out infinite alternate;
+}
+
+@keyframes gentle-sway {
+  from { rotate: -0.65deg; }
+  to { rotate: 0.65deg; }
+}
+
+@keyframes bloom-in {
+  from { opacity: 0.72; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 620px) {
+  .hydrangea-button {
+    width: min(94vw, 430px);
+    height: min(77vh, 640px);
+    margin-top: 8vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cluster,
+  .is-open .cluster,
+  .hydrangea-button {
+    animation: none;
+    transition: none;
+  }
+}
