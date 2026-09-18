@@ -9,4 +9,5 @@ import type { Encouragement } from '../../models/encouragement.model';
 })
 export class EncouragementComponent {
   readonly message = input<Encouragement | null>(null);
+  readonly showThai = input(false);
 }

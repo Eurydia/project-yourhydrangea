@@ -1,6 +1,6 @@
 <main class="scene">
   <app-scene-decor />
-  <app-encouragement [message]="encouragement.message()" />
+  <app-encouragement [message]="encouragement.message()" [showThai]="browserRegion.showThaiTranslation()" />
   <app-botanical-print side="left" />
   <app-botanical-print side="right" />
   <app-hydrangea-flower (activated)="onFlowerActivated()" />

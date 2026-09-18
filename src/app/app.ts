@@ -4,6 +4,7 @@ import { BotanicalPrintComponent } from './components/botanical-print/botanical-
 import { EncouragementComponent } from './components/encouragement/encouragement.component';
 import { HydrangeaFlowerComponent } from './components/hydrangea-flower/hydrangea-flower.component';
 import { SceneDecorComponent } from './components/scene-decor/scene-decor.component';
+import { BrowserRegionService } from './services/browser-region.service';
 import { EncouragementService } from './services/encouragement.service';
 
 @Component({
@@ -13,7 +14,10 @@ import { EncouragementService } from './services/encouragement.service';
   styleUrl: './app.css',
 })
 export class App {
-  constructor(protected readonly encouragement: EncouragementService) {}
+  constructor(
+    protected readonly encouragement: EncouragementService,
+    protected readonly browserRegion: BrowserRegionService,
+  ) {}
 
   protected onFlowerActivated(): void {
     this.encouragement.registerPress();
